@@ -1,0 +1,37 @@
+digraph {
+  graph [rankdir=LR, nodesep=0.12, ranksep=0.7, splines=ortho, fontname="Helvetica"];
+  node [shape=plain, fontname="Helvetica", fontsize=11];
+  edge [color="#1b365d", fontname="Helvetica", fontsize=10, arrowsize=0.9];
+ReplacementStrategy [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#fde9dc' cellpadding='5'><font point-size='9'>«abstract»</font><br/><i><b>ReplacementStrategy</b></i></td></tr><tr><td align='left' balign='left' cellpadding='4'><i>+ replace(parents, offspring): Population</i><br align='left'/>+ offspring_count(population_size): int<br align='left'/>+ set_elitism_rate(rate)<br align='left'/></td></tr></table>>];
+GenerationalReplacement [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#ffffff' cellpadding='5'><b>GenerationalReplacement</b></td></tr></table>>];
+ElitistReplacement [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#ffffff' cellpadding='5'><b>ElitistReplacement</b></td></tr></table>>];
+SteadyStateReplacement [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#ffffff' cellpadding='5'><b>SteadyStateReplacement</b></td></tr></table>>];
+ParetoReplacement [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#ffffff' cellpadding='5'><b>ParetoReplacement</b></td></tr></table>>];
+ReplacementStrategy -> GenerationalReplacement [dir=back, arrowtail=empty];
+ReplacementStrategy -> ElitistReplacement [dir=back, arrowtail=empty];
+ReplacementStrategy -> SteadyStateReplacement [dir=back, arrowtail=empty];
+ReplacementStrategy -> ParetoReplacement [dir=back, arrowtail=empty];
+ParameterControl [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#fde9dc' cellpadding='5'><font point-size='9'>«abstract»</font><br/><i><b>ParameterControl</b></i></td></tr><tr><td align='left' balign='left' cellpadding='4'><i>+ probabilities(population): tuple[...]</i><br align='left'/>+ reset()<br align='left'/></td></tr></table>>];
+ConstantParameters [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#ffffff' cellpadding='5'><b>ConstantParameters</b></td></tr></table>>];
+AdaptiveParameters [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#ffffff' cellpadding='5'><b>AdaptiveParameters</b></td></tr></table>>];
+ParameterControl -> ConstantParameters [dir=back, arrowtail=empty];
+ParameterControl -> AdaptiveParameters [dir=back, arrowtail=empty];
+LocalSearch [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#fde9dc' cellpadding='5'><font point-size='9'>«abstract»</font><br/><i><b>LocalSearch</b></i></td></tr><tr><td align='left' balign='left' cellpadding='4'>+ individuals<br align='left'/>+ trials<br align='left'/></td></tr><tr><td align='left' balign='left' cellpadding='4'>+ refine(population, evaluate)<br align='left'/><i>+ neighbour(chromosome): Chromosome</i><br align='left'/></td></tr></table>>];
+GaussianHillClimbing [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#ffffff' cellpadding='5'><b>GaussianHillClimbing</b></td></tr></table>>];
+TwoOptSearch [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#ffffff' cellpadding='5'><b>TwoOptSearch</b></td></tr></table>>];
+SwapHillClimbing [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#ffffff' cellpadding='5'><b>SwapHillClimbing</b></td></tr></table>>];
+LocalSearch -> GaussianHillClimbing [dir=back, arrowtail=empty];
+LocalSearch -> TwoOptSearch [dir=back, arrowtail=empty];
+LocalSearch -> SwapHillClimbing [dir=back, arrowtail=empty];
+StoppingCriterion [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#fde9dc' cellpadding='5'><font point-size='9'>«abstract»</font><br/><i><b>StoppingCriterion</b></i></td></tr><tr><td align='left' balign='left' cellpadding='4'><i>+ should_stop(history, minimize): bool</i><br align='left'/>+ reason(history, minimize): str<br align='left'/></td></tr></table>>];
+MaxGenerationsCriterion [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#ffffff' cellpadding='5'><b>MaxGenerationsCriterion</b></td></tr></table>>];
+MaxEvaluationsCriterion [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#ffffff' cellpadding='5'><b>MaxEvaluationsCriterion</b></td></tr></table>>];
+TargetFitnessCriterion [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#ffffff' cellpadding='5'><b>TargetFitnessCriterion</b></td></tr></table>>];
+StagnationCriterion [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#ffffff' cellpadding='5'><b>StagnationCriterion</b></td></tr></table>>];
+AnyCriterion [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#ffffff' cellpadding='5'><b>AnyCriterion</b></td></tr></table>>];
+StoppingCriterion -> MaxGenerationsCriterion [dir=back, arrowtail=empty];
+StoppingCriterion -> MaxEvaluationsCriterion [dir=back, arrowtail=empty];
+StoppingCriterion -> TargetFitnessCriterion [dir=back, arrowtail=empty];
+StoppingCriterion -> StagnationCriterion [dir=back, arrowtail=empty];
+StoppingCriterion -> AnyCriterion [dir=back, arrowtail=empty];
+}

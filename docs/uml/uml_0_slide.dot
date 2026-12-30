@@ -1,0 +1,38 @@
+digraph {
+  graph [rankdir=LR, nodesep=0.1, ranksep=0.45, splines=polyline, fontname="Helvetica"];
+  node [shape=plain, fontname="Helvetica", fontsize=11];
+  edge [color="#1b365d", fontname="Helvetica", fontsize=10, arrowsize=0.9];
+Problem [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#dcf3ec' cellpadding='4'><i><b>Problem</b></i></td></tr><tr><td align='left' cellpadding='3'>+ <i>evaluate()</i></td></tr></table>>];
+SelectionOperator [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#fde9dc' cellpadding='4'><i><b>SelectionOperator</b></i></td></tr><tr><td align='left' cellpadding='3'>+ <i>select()</i></td></tr></table>>];
+CrossoverOperator [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#fde9dc' cellpadding='4'><i><b>CrossoverOperator</b></i></td></tr><tr><td align='left' cellpadding='3'>+ <i>crossover()</i></td></tr></table>>];
+MutationOperator [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#fde9dc' cellpadding='4'><i><b>MutationOperator</b></i></td></tr><tr><td align='left' cellpadding='3'>+ mutate()</td></tr></table>>];
+ReplacementStrategy [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#fde9dc' cellpadding='4'><i><b>ReplacementStrategy</b></i></td></tr><tr><td align='left' cellpadding='3'>+ <i>replace()</i></td></tr></table>>];
+StoppingCriterion [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#dbe9f8' cellpadding='4'><i><b>StoppingCriterion</b></i></td></tr><tr><td align='left' cellpadding='3'>+ <i>should_stop()</i></td></tr></table>>];
+ParameterControl [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#fde9dc' cellpadding='4'><i><b>ParameterControl</b></i></td></tr><tr><td align='left' cellpadding='3'>+ <i>probabilities()</i></td></tr></table>>];
+LocalSearch [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#fde9dc' cellpadding='4'><i><b>LocalSearch</b></i></td></tr><tr><td align='left' cellpadding='3'>+ refine()</td></tr></table>>];
+GeneticAlgorithm [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#c9d8ec' cellpadding='4'><b>GeneticAlgorithm</b></td></tr><tr><td align='left' cellpadding='3'>+ run()</td></tr></table>>];
+Population [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#dbe9f8' cellpadding='4'><b>Population</b></td></tr><tr><td align='left' cellpadding='3'>+ evaluate()</td></tr><tr><td align='left' cellpadding='3'>+ get_best()</td></tr></table>>];
+Individual [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#dbe9f8' cellpadding='4'><b>Individual</b></td></tr><tr><td align='left' cellpadding='3'>+ clone()</td></tr></table>>];
+Chromosome [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#ece7fb' cellpadding='4'><i><b>Chromosome</b></i></td></tr><tr><td align='left' cellpadding='3'>+ <i>copy()</i></td></tr><tr><td align='left' cellpadding='3'>+ <i>is_valid()</i></td></tr><tr><td align='left' cellpadding='3'>+ <i>repair()</i></td></tr></table>>];
+OptimizationResult [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#dbe9f8' cellpadding='4'><b>OptimizationResult</b></td></tr><tr><td align='left' cellpadding='3'>+ curve()</td></tr></table>>];
+BinaryChromosome [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#ffffff' cellpadding='4'><b>BinaryChromosome</b></td></tr></table>>];
+RealChromosome [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#ffffff' cellpadding='4'><b>RealChromosome</b></td></tr></table>>];
+IntegerChromosome [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#ffffff' cellpadding='4'><b>IntegerChromosome</b></td></tr></table>>];
+PermutationChromosome [label=<<table border='0' cellborder='1' cellspacing='0' color='#1b365d'><tr><td bgcolor='#ffffff' cellpadding='4'><b>PermutationChromosome</b></td></tr></table>>];
+Problem -> GeneticAlgorithm [dir=both, arrowhead=odiamond, arrowtail=vee];
+SelectionOperator -> GeneticAlgorithm [dir=both, arrowhead=odiamond, arrowtail=vee];
+CrossoverOperator -> GeneticAlgorithm [dir=both, arrowhead=odiamond, arrowtail=vee];
+MutationOperator -> GeneticAlgorithm [dir=both, arrowhead=odiamond, arrowtail=vee];
+ReplacementStrategy -> GeneticAlgorithm [dir=both, arrowhead=odiamond, arrowtail=vee];
+StoppingCriterion -> GeneticAlgorithm [dir=both, arrowhead=odiamond, arrowtail=vee];
+ParameterControl -> GeneticAlgorithm [dir=both, arrowhead=odiamond, arrowtail=vee];
+LocalSearch -> GeneticAlgorithm [dir=both, arrowhead=odiamond, arrowtail=vee];
+GeneticAlgorithm -> Population [arrowhead=vee, style=dashed];
+GeneticAlgorithm -> OptimizationResult [arrowhead=vee, style=dashed];
+Population -> Individual [dir=both, arrowtail=diamond, arrowhead=vee];
+Individual -> Chromosome [dir=both, arrowtail=diamond, arrowhead=vee];
+Chromosome -> BinaryChromosome [dir=back, arrowtail=empty];
+Chromosome -> RealChromosome [dir=back, arrowtail=empty];
+Chromosome -> IntegerChromosome [dir=back, arrowtail=empty];
+Chromosome -> PermutationChromosome [dir=back, arrowtail=empty];
+}
