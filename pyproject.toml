@@ -1,9 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name = "ga_framework"
-version = "0.1.0"
+name = "ga-framework"
+version = "1.0.0"
+description = "Generic object-oriented genetic algorithm framework"
 requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+    "scikit-learn>=1.2",
+    "pandas>=1.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+include = ["ga_framework*"]
+
+[tool.setuptools.package-data]
+"ga_framework.problems" = ["data/*.txt"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["ga_framework/tests"]
 pythonpath = ["."]
-addopts = "-ra"
